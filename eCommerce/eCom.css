@@ -1,0 +1,38 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navBar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;    
+    padding: 10px;
+}
+.navLinks ul{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* gap: 20px; */
+    width: 400px;
+    list-style: none;
+
+}
+.navLinks  a{
+    text-decoration: none;
+    /* color: #000000; */
+    
+}
+
+.products{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.products div img{
+    width: 410px;
+    border-radius: 5px; 
+}
