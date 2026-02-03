@@ -40,8 +40,15 @@ window.addEventListener('DOMContentLoaded',listener =>{
 bookList.addEventListener("click",(event)=>{
     console.log(event)
     if(event.target.textContent == "delete"){
-        const li = event.target.parentNode
-        li.remove()
+        const li = event.target.parentNode;
+        const titleEl = li.querySelector(".name");
+        const title = titleEl ? titleEl.textContent : "";
+        const index = file.indexOf(title);
+        if(index > -1){
+            file.splice(index, 1);
+            saveToLocalStorage();
+        }
+        li.remove();
     }
     if(event.target.type === "checkbox"){
         const li = event.target.parentNode;
@@ -76,6 +83,7 @@ addBook.addEventListener("submit",(event)=>{
         alert("Oga are you blind! Just add a book" );
     }
 })
+
 
 function addClassName(firstSpanTag, secondSpanTag){
     firstSpanTag.classList.add("name");
